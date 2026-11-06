@@ -1,7 +1,7 @@
 # Enterprise Hybrid Cloud & SD-WAN Interconnect with AWS Multicast Architecture & Hybrid DNS Architecture
 
 ## Project Objective
-To architect and deploy an enterprise-grade hybrid cloud network bridging simulated on-premises infrastructure and third-party SD-WAN environments with multiple AWS VPCs. The project demonstrates advanced routing via AWS Transit Gateway, Site-to-Site VPNs with BGP, seamless SD-WAN appliance integration using GRE tunnels, centralized hybrid DNS resolution using Route 53 Resolver and the implementation of an AWS Multicast domain for high-throughput traffic distribution.
+To architect, automate, and deploy an enterprise-grade hybrid cloud network bridging simulated on-premises infrastructure and third-party SD-WAN environments with multiple AWS VPCs. The entire infrastructure is codified and provisioned using **Terraform (Infrastructure as Code)**. The project demonstrates advanced routing via AWS Transit Gateway, Site-to-Site VPNs with BGP, seamless SD-WAN appliance integration using GRE tunnels, centralized hybrid DNS resolution using Route 53 Resolver, and the implementation of an AWS Multicast domain for high-throughput traffic distribution.
 
 ## Architecture Diagram	
 ![Architecture Diagram](AWS-Hybrid-Network.png)
