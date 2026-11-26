@@ -50,7 +50,7 @@ Pre-defined response strategies for common network incidents and routine patchin
 If SD-WAN workloads lose connectivity to AWS resources, the GRE tunnels over the TGW Connect attachment may be failing.
 * SSH into `edge_router1`.
 * Run `tcpdump -npi ens6 proto 47` to monitor raw GRE encapsulated packets (Protocol 47) entering and leaving the external interface.
-* Run `telnet <TGW-BGP-PEER-IP> 179` to test TCP connectivity to the Transit Gateway's BGP port. If this fails, verify the Security Group attached to `router1_eni1` allows inbound traffic from the TGW Connect inside CIDR block.
+* Run `nc -zv <TGW-BGP-PEER-IP> 179` (or `telnet <TGW-BGP-PEER-IP> 179`) to verify TCP port 179 reachability to the Transit Gateway's BGP peer over the GRE tunnel. If this times out, remember that TCP 179 is encapsulated inside GRE—the Security Group on `router1_eni1` (`router1_sg`) only inspects outer **IP Protocol 47 (GRE)**. Verify `router1_sg` permits inbound Protocol 47 from `10.10.0.1/32` and `10.10.0.2/32`, and confirm the `gre1`/`gre2` interfaces and `/32` underlay routes are active on `edge_router1`.
 * Verify that the MTU of the GRE tunnel is smaller than the external interface to prevent BGP packet fragmentation.
 
 ### 3.2 Asymmetric Routing Resolution
