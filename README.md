@@ -19,9 +19,9 @@ To architect, automate, and deploy an enterprise-grade hybrid cloud network brid
 ## Implementation Steps
 1. **Infrastructure Automation:** Codified the entire hub-and-spoke deployment using Terraform for consistent, repeatable infrastructure provisioning.
 2. **VPC Infrastructure:** Provisioned multiple VPCs across different Availability Zones with strict public/private subnet isolation.
-3. **Hybrid Connectivity:** Established a Site-to-Site VPN connection, configuring a Customer Gateway and routing to simulate an on-premises network link.
-4. **Transit Gateway Deployment:** Deployed a central Transit Gateway to act as a hub, attaching VPCs and the VPN connection, and configuring custom route tables for traffic isolation.
-5. **SD-WAN Integration:** Provisioned a simulated third-party SD-WAN appliance (Linux/Openswan). Configured a Transit Gateway Connect attachment, establishing GRE tunnels and BGP peering for dynamic, high-bandwidth route exchange.
+3. **Hybrid Connectivity:** Established a dual-tunnel Site-to-Site IPsec VPN connection using a simulated on-premises Customer Gateway (Amazon Linux 2023 running Libreswan and FRRouting) with dynamic BGP routing (ASN 65000) to simulate an enterprise on-premises network link.
+4. **Transit Gateway Deployment:** Deployed a central AWS Transit Gateway (ASN 64512) as a hub, attaching Spoke VPCs (A, B, and C), the Appliance VPC, and the Site-to-Site VPN via a unified lab route table for full end-to-end reachability (designed to be segmented into isolated custom TGW route tables for production workloads).
+5. **SD-WAN Integration:** Provisioned simulated third-party SD-WAN edge routers (Ubuntu 22.04 running FRRouting) connected via Transit Gateway Connect GRE tunnels and multi-session eBGP peering (ASNs 65500/65501) for dynamic, high-bandwidth route exchange.
 6. **Centralized Hybrid DNS Resolution:** Deployed Amazon Route 53 Resolver Outbound endpoints. Configured conditional forwarding rules to achieve seamless domain name resolution from AWS VPC to on-premises branch environments.
 7. **Multicast Domain:** Configured a Transit Gateway Multicast domain, registering source and member instances, and validating IGMP traffic flow across cloud subnets.
 8. **Operations Runbook:** Check out the [Day 2 Operations & Incident Response Guide](DAY2_OPERATIONS.md) for network health monitoring, scaling instructions, and troubleshooting runbooks.
